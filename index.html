@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國立高雄科技大學 相關中心首頁改版</title>
+  <style>
+    :root {
+      --primary: #0f3d5e;
+      --accent: #1d8a99;
+      --bg-light: #f4f7f9;
+      --text-dark: #222831;
+      --text-muted: #5c6773;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      background-color: var(--white);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* Header 導覽列 */
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Hero 主視覺 */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), #1a5c85);
+      color: var(--white);
+      padding: 90px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto 28px;
+      opacity: 0.9;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 26px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* 區塊共用 */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.7rem;
+      color: var(--primary);
+      margin-bottom: 40px;
+    }
+
+    /* 快速服務卡片 */
+    .bg-light {
+      background-color: var(--bg-light);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 28px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 最新消息列表 */
+    .news-list {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .news-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .news-date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      min-width: 95px;
+    }
+
+    .news-tag {
+      background: #e0f2f1;
+      color: var(--accent);
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .news-title:hover {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      background: #0b2c44;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 40px 0;
+      font-size: 0.95rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* RWD 斷點 */
+    @media (max-width: 992px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        padding: 16px 0;
+      }
+
+      nav.active {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .hero {
+        padding: 64px 0;
+      }
+
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .news-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo">NKUST 單位名稱（請替換）</a>
+      <button class="menu-toggle" id="menuBtn" aria-label="切換選單">☰</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#about">關於本單位</a></li>
+          <li><a href="#services">核心服務</a></li>
+          <li><a href="#news">最新消息</a></li>
+          <li><a href="#contact">聯絡我們</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="about">
+    <div class="container">
+      <h1>精準連結產學資源，打造創新研發平台</h1>
+      <p>這裡放置原網站首頁的核心簡介與定位說明，讓訪客一眼看懂單位提供的服務與價值。</p>
+      <div class="btn-group">
+        <a href="#news" class="btn btn-primary">查看最新公告</a>
+        <a href="#contact" class="btn btn-outline">聯絡我們</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 快速服務 -->
+  <section class="bg-light" id="services">
+    <div class="container">
+      <h2 class="section-title">核心服務與資源</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>計畫與公告</h3>
+          <p>快速瀏覽最新研究計畫、徵件資訊與重要時程。</p>
+        </div>
+        <div class="card">
+          <h3>設備與資源</h3>
+          <p>查詢相關儀器設備、場地預約方式與使用規範。</p>
+        </div>
+        <div class="card">
+          <h3>表單下載</h3>
+          <p>提供各類申請表、結案報告與常用文件範本。</p>
+        </div>
+        <div class="card">
+          <h3>產學合作</h3>
+          <p>對接業界需求與學術能量，協助專案媒合與諮詢。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新消息 -->
+  <section id="news">
+    <div class="container">
+      <h2 class="section-title">最新消息</h2>
+      <div class="news-list">
+        <div class="news-item">
+          <span class="news-date">2026-12-20</span>
+          <span class="news-tag">公告</span>
+          <a href="#" class="news-title">請替換為原網站第 1 則最新公告標題</a>
+        </div>
+        <div class="news-item">
+          <span class="news-date">2026-12-15</span>
+          <span class="news-tag">活動</span>
+          <a href="#" class="news-title">請替換為原網站第 2 則活動或研討會標題</a>
+        </div>
+        <div class="news-item">
+          <span class="news-date">2026-12-08</span>
+          <span class="news-tag">表單</span>
+          <a href="#" class="news-title">請替換為原網站第 3 則重要表單更新通知</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container footer-wrap">
+      <div>
+        <strong>國立高雄科技大學（請替換單位全銜）</strong><br />
+        地址：請填入原網站聯絡地址<br />
+        電話：請填入聯絡電話
+      </div>
+      <div>
+        Email：example@nkust.edu.tw<br />
+        © 2026 NKUST. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mainNav = document.getElementById("mainNav");
+    menuBtn.addEventListener("click", () => {
+      mainNav.classList.toggle("active");
+    });
+  </script>
+
+</body>
+</html>
